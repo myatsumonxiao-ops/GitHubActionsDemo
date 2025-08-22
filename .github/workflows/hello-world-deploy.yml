@@ -1,0 +1,27 @@
+name: hello-world-deploy
+
+on:
+  push:
+    branches:
+      - main   # Run only when pushing to main branch
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      # Step 1: Checkout repo code
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Step 2: Create a Hello World HTML page
+      - name: Create Hello World page
+        run: |
+          mkdir public
+          echo "<h1>Hello World!</h1>" > public/index.html
+
+      # Step 3: Deploy to GitHub Pages
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
